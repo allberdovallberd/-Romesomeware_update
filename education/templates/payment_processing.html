@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px 20px;">
+    <h1>⏳ Töleg Prosesi...</h1>
+    
+    <div class="step-indicator">
+        <div class="step">1</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">2</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">3</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">4</div>
+        <div style="align-self: center;">→</div>
+        <div class="step active">5</div>
+    </div>
+    
+    <div style="max-width: 500px; margin: 50px auto;">
+        <div style="background: linear-gradient(90deg, #4caf50, #8bc34a); height: 10px; border-radius: 5px; margin: 30px 0;">
+            <div id="progressBar" style="height: 100%; width: 0%; background: #2196f3; border-radius: 5px;"></div>
+        </div>
+        
+        <div id="statusMessages">
+            <p id="status1" style="font-size: 1.2em; margin: 20px 0;">✅ Töleg tassyklanyldy...</p>
+            <p id="status2" style="font-size: 1.2em; margin: 20px 0; opacity: 0.5;">⏳ Faýllar açylýar...</p>
+            <p id="status3" style="font-size: 1.2em; margin: 20px 0; opacity: 0.5;">⏳ Maglumatlar arassalanyar...</p>
+        </div>
+        
+        <div class="timer" style="margin: 40px 0;">
+            Töleg netijesine: <span id="countdown">5</span> sekunt
+        </div>
+    </div>
+</div>
+
+<script>
+let progress = 0;
+let timeLeft = 5;
+const progressBar = document.getElementById('progressBar');
+const countdownElement = document.getElementById('countdown');
+const status2 = document.getElementById('status2');
+const status3 = document.getElementById('status3');
+
+// Progress bar efekti
+const progressInterval = setInterval(() => {
+    progress += 20;
+    progressBar.style.width = progress + '%';
+    
+    if (progress >= 100) {
+        clearInterval(progressInterval);
+    }
+}, 1000);
+
+// Status efekti
+setTimeout(() => {
+    status2.style.opacity = '1';
+}, 2000);
+
+setTimeout(() => {
+    status3.style.opacity = '1';
+}, 3500);
+
+// Countdown efekti
+const countdown = setInterval(() => {
+    timeLeft--;
+    countdownElement.textContent = timeLeft;
+    
+    if (timeLeft <= 0) {
+        clearInterval(countdown);
+        window.location.href = "{% url 'payment_result' %}";
+    }
+}, 1000);
+
+// 5 sekuntdan soň awto geç
+setTimeout(() => {
+    window.location.href = "{% url 'payment_result' %}";
+}, 5000);
+</script>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 30px 20px;">
+    <h1>💰 Ransom Tölemek Formasy</h1>
+    
+    <div class="step-indicator">
+        <div class="step">1</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">2</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">3</div>
+        <div style="align-self: center;">→</div>
+        <div class="step active">4</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">5</div>
+    </div>
+    
+    <div class="lesson-box" style="max-width: 800px; margin: 30px auto; background: #fff3cd;">
+        <h3 style="color: #ff9800;">💸 DÜŞÜNDIRIŞ: BU DEMO!</h3>
+        <p>Hakykatda ransom tölemek ýalňyş we howply! Hiç wagt ransomware-e pul töleg etmäň!</p>
+        <p>Bu diňe prosesi görkezmek üçin.</p>
+    </div>
+    
+    <div class="form-container" style="max-width: 600px;">
+        <h2 style="color: #d32f2f;">Ransomware töleg etmek</h2>
+        
+        <div style="text-align: left; background: #ffebee; padding: 20px; border-radius: 10px; margin: 20px 0;">
+            <h4>📋 Siziň Maglumatlaryňyz:</h4>
+            <p>• Faýllaryňyz: <strong style="color: #d32f2f;">ŞIFRLENDI 🔒</strong></p>
+            <p>• Foto we wideolaryňyz: <strong style="color: #d32f2f;">ALYNDY 📷</strong></p>
+            <p>• Kredit kart maglumatlaryňyz: <strong style="color: #d32f2f;">ALYNDY 💳</strong></p>
+            <p>• Parollaryňyz: <strong style="color: #d32f2f;">ALYNDY 🔑</strong></p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="pay_ransom" value="true">
+            
+            <div style="text-align: left; margin: 20px 0;">
+                <h4>🎯 Töleg Maglumatlary:</h4>
+                <p>• Nomer: <strong>+99365123456</strong></p>
+                <p>• Mukdar: <strong>XXX manat</strong></p>
+                <p>• Wagty: <strong>24 sagat</strong></p>
+                <p>• Netije: <strong>Faýllaryňyz açylar</strong></p>
+            </div>
+            
+            <button type="submit" class="btn btn-danger" style="font-size: 1.3em;">
+                Pul töleg etmek
+            </button>
+        </form>
+    </div>
+    
+    <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; max-width: 600px; margin: 30px auto;">
+        <h4>🛡️ HAKYKATDA NÄME ETMELI?</h4>
+        <ol style="text-align: left;">
+            <li><strong>Pul töleg etmeli däl!</strong> — Faýllaryňyz goramak üçin hereket etmeli</li>
+            <li><strong>Interneti öçüriň!</strong> — Ýaýramagynyň öňüni alyň</li>
+            <li><strong>Backup-dan maglmatlary gaýtaryp bolýar</strong> — Ätiýaç gordan dikelt</li>
+            <li><strong>Hünärmenlere habar beriň</strong> — Gorag işini geçiriň</li>
+            <li><strong>Antiwirus bilen arassalaň</strong> — Zyýanly programmany arassalamaly</li>
+        </ol>
+    </div>
+</div>
+{% endblock %}

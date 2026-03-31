@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px 20px;">
+    <h1 style="color: #1a237e; font-size: 2.5em; margin-bottom: 30px;">Ransomware okuw platformasy</h1>
+    <p style="font-size: 1.2em; color: #666; max-width: 800px; margin: 0 auto 50px auto;">
+         Ransomware hüjümleriniň nähili işleýändigini öwrenmek we nädip goranmalydygyny bilmek üçin interaktiw ulgam
+    </p>
+    
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin: 50px 0;">
+        <div style="flex: 1; min-width: 300px; max-width: 400px;">
+            <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 100%;">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #4caf50, #2196f3); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2em; margin: 0 auto 20px auto;">
+                    📚
+                </div>
+                <h3 style="color: #1a237e; margin-bottom: 15px;">Näme Öwreneris?</h3>
+                <ul style="text-align: left; margin-top: 15px; line-height: 1.6;">
+                    <li>Ransomware näme we nähili işleýär?</li>
+                    <li>Phishing nädip işleýär we nädip tanamaly?</li>
+                    <li>Nädip goranmaly we saklanmaly?</li>
+                    <!-- <li>Hakykata golaý interaktiw demo</li> -->
+                </ul>
+            </div>
+        </div>
+        
+        <div style="flex: 1; min-width: 300px; max-width: 400px;">
+            <div style="background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 100%;">
+                <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #ff9800, #ff4081); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2em; margin: 0 auto 20px auto;">
+                    🎯
+                </div>
+                <h3 style="color: #1a237e; margin-bottom: 15px;">Okuw Maksady</h3>
+                <ul style="text-align: left; margin-top: 15px; line-height: 1.6;">
+                    <li>Kompýuter we internet howpsuzlygyny öwrenmek</li>
+                    <li>Phishing aldawlarynyň öňüni almak</li>
+                    <li>Ransomware hüjümlerinden saklanmak</li>
+                    <li>Internetde howpsuzlyk we goraglylyk</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 40px; border-radius: 20px; max-width: 800px; margin: 50px auto;">
+        <h2 style="font-size: 2em; margin-bottom: 20px;">🎬 DEMO PROSESI</h2>
+        
+        <div class="step-indicator">
+            <div class="step active">1</div>
+            <div style="align-self: center; color: white;">→</div>
+            <div class="step">2</div>
+            <div style="align-self: center; color: white;">→</div>
+            <div class="step">3</div>
+            <div style="align-self: center; color: white;">→</div>
+            <div class="step">4</div>
+            <div style="align-self: center; color: white;">→</div>
+            <div class="step">5</div>
+        </div>
+        
+        <div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px; flex-wrap: wrap; color: white;">
+            <div>Fake Login</div>
+            <div>SMS Aldaw</div>
+            <div>Gmail soramak</div>
+            <div>Ransomware talaby</div>
+            <div>Netije</div>
+        </div>
+        
+        <p style="margin-top: 30px; font-size: 1.1em;">
+            Her bir bölümde nähili proses bolýandygyny we nädip saklanmalydygyny görersiňiz
+        </p>
+    </div>
+    
+    <div style="margin: 50px 0;">
+        <a href="{% url 'demo_start' %}" class="btn" style="width: 350px; font-size: 1.4em; padding: 20px; background: linear-gradient(90deg, #ff416c, #ff4b2b);">
+            RANSOMWARE BAŞLA
+        </a>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin: 50px auto; max-width: 1000px;">
+        <a href="{% url 'about' %}" style="text-decoration: none;">
+            <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;">
+                <div style="font-size: 2.5em; margin-bottom: 15px;">🔒</div>
+                <h3 style="color: #1a237e;">Ransomware Näme?</h3>
+                <p style="color: #666;">Gysgaça düşündiriş</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'history' %}" style="text-decoration: none;">
+            <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;">
+                <div style="font-size: 2.5em; margin-bottom: 15px;">📜</div>
+                <h3 style="color: #1a237e;">Taryhy</h3>
+                <p style="color: #666;">1989-2025 aralygy</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'how_it_works' %}" style="text-decoration: none;">
+            <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;">
+                <div style="font-size: 2.5em; margin-bottom: 15px;">🔧</div>
+                <h3 style="color: #1a237e;">Nähili Işleýär?</h3>
+                <p style="color: #666;">5 sany ädimde</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'protection' %}" style="text-decoration: none;">
+            <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s ease;">
+                <div style="font-size: 2.5em; margin-bottom: 15px;">🛡️</div>
+                <h3 style="color: #1a237e;">Goranyş Usullary</h3>
+                <p style="color: #666;">8 sany usul</p>
+            </div>
+        </a>
+    </div>
+    
+    <div style="background: #f5f5f5; padding: 30px; border-radius: 15px; max-width: 800px; margin: 30px auto;">
+        <h3>⚠️ ÝADYŇYZDA SAKLAŇ:</h3>
+        <p style="margin-top: 15px; color: #666;">
+            Bu ulgam <strong>DIŇE OKUW MAKSATLY</strong> döredildi. Ulgamy başga ulanyja zyýan ýetirmek maksady bilen ulanmaly däl. 
+            Diňe okuw maksatly interaktiw ulgam!
+        </p>
+    </div>
+</div>
+
+<style>
+.step {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 1.2em;
+}
+
+.step.active {
+    background: white;
+    color: #764ba2;
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+a:hover div {
+    transform: translateY(-10px);
+}
+</style>
+{% endblock %}

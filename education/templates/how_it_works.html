@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 40px 20px;">
+    <h1 style="color: #1a237e;">Ransomware Nähili Işleýär?</h1>
+    
+    <div style="max-width: 1000px; margin: 0 auto;">
+        <div class="lesson-box">
+            <h2>🔄 Ransomware Prosesi: 5 ädim</h2>
+            <p>Ransomware-iň nähili işleýändigini 5 sany ädimde düşündireris.</p>
+        </div>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 30px; margin: 50px 0; justify-content: center;">
+            {% for step in steps %}
+            <div style="flex: 1; min-width: 300px; max-width: 350px;">
+                <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 100%;">
+                    <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #4caf50, #2196f3); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8em; font-weight: bold; margin: 0 auto 20px auto;">
+                        {{ step.step }}
+                    </div>
+                    <h3 style="color: #1a237e; margin-bottom: 15px;">{{ step.title }}</h3>
+                    <p style="color: #666; line-height: 1.6;">{{ step.desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div style="background: #f5f5f5; padding: 40px; border-radius: 20px; margin: 50px 0;">
+            <h2 style="color: #1a237e; margin-bottom: 30px;">📊 Ransomware Tehnologiýalary:</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div style="background: white; padding: 25px; border-radius: 15px;">
+                    <h3>🔐 Şifrleme Algoritmalary:</h3>
+                    <ul style="margin-top: 15px;">
+                        <li><strong>AES-256</strong> — Simmetrik şifrleme (faýllar üçin)</li>
+                        <li><strong>RSA-2048</strong> — Asimmetrik şifrleme (açar üçin)</li>
+                        <li><strong>ECC</strong> — Elliptic Curve Cryptography</li>
+                        <li><strong>Hybrid</strong> — AES+RSA bilelikde</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 15px;">
+                    <h3>🎯 Ýaýramak Usullary:</h3>
+                    <ul style="margin-top: 15px;">
+                        <li><strong>Phishing Email</strong> — 91% hüjümler</li>
+                        <li><strong>RDP açyklyklary</strong> — Uzak giriş</li>
+                        <li><strong>Zero-day açyklary</strong> — Täze howpsyzlyk</li>
+                        <li><strong>USB ýaýramak</strong> — Fiziki ýaýramak</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #e8f5e9; padding: 40px; border-radius: 20px; margin: 50px 0;">
+            <h2 style="color: #1a237e; margin-bottom: 30px;">💸 Töleg Prosesi:</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 30px;">
+                <div style="flex: 1; min-width: 200px; text-align: center;">
+                    <div style="background: #4caf50; color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 15px auto; font-weight: bold;">1</div>
+                    <h4>Tor Browser</h4>
+                    <p>Anonim internet</p>
+                </div>
+                <div style="align-self: center;">→</div>
+                <div style="flex: 1; min-width: 200px; text-align: center;">
+                    <div style="background: #2196f3; color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 15px auto; font-weight: bold;">2</div>
+                    <h4>Bitcoin Wallet</h4>
+                    <p>Kriptowalýuta</p>
+                </div>
+                <div style="align-self: center;">→</div>
+                <div style="flex: 1; min-width: 200px; text-align: center;">
+                    <div style="background: #ff9800; color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 15px auto; font-weight: bold;">3</div>
+                    <h4>Mixer/Tumbler</h4>
+                    <p>Puly ýuwmak</p>
+                </div>
+                <div style="align-self: center;">→</div>
+                <div style="flex: 1; min-width: 200px; text-align: center;">
+                    <div style="background: #9c27b0; color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 15px auto; font-weight: bold;">4</div>
+                    <h4>Exchange</h4>
+                    <p>Hakyky pul</p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; color: #666; text-align: center;">
+                <em>Bu proses sebäpli ransomware töleglerini yzarlamak kyn!</em>
+            </p>
+        </div>
+        
+        <div class="lesson-box" style="background: #fff3cd;">
+            <h3>⚠️ Ransomware GERÇEKLERI:</h3>
+            <div style="text-align: left; margin-top: 20px;">
+                <p>✅ <strong>Pul töleseňiz hem faýllaryňyz açylmaz!</strong> — 60% açylmaýar</p>
+                <p>✅ <strong>Täzeden hüjüm ederler!</strong> — Target list-ä düşersiňiz</p>
+                <p>✅ <strong>Maglumatlaryňyz satylar!</strong> — Dark web-de satylar</p>
+                <p>✅ <strong>Gowy kodlanýar!</strong> — Antiviruslar tapyp bilmeýär</p>
+                <p>✅ <strong>Polisiýa tapyp bilmeýär!</strong> — Anonimlik ýokary</p>
+            </div>
+        </div>
+        
+        <div style="margin: 50px 0;">
+            <a href="{% url 'protection' %}" class="btn" style="width: 300px; font-size: 1.2em; margin-right: 20px;">
+                🛡️ Goranyş Usullary
+            </a>
+            <a href="{% url 'demo_start' %}" class="btn" style="width: 300px; font-size: 1.2em; background: #ff4081;">
+                🎬 Hakykata Golaý Demo
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

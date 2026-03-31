@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 40px 20px;">
+    <h1> Ransomware hüjümi başlamak</h1>
+    
+    <div class="lesson-box" style="max-width: 800px; margin: 30px auto;">
+        <h2>⚠️ ESASY DÜZGÜNLER:</h2>
+        <ol style="text-align: left; margin-top: 20px; font-size: 1.1em;">
+            <li><strong>Bu açyk ulgam!</strong> Hiç hili gizlin maglumat saklanmaýar</li>
+            <li><strong>Hereketleriňize üns beriň!</strong> Tejribe geçirmeklik üçin niýetlenen</li>
+            <!-- <li><strong>Hakykatda SMS gelmez!</strong> Diňe görkezme üçin</li>
+            <li><strong>Pul iberilmez!</strong> Diňe prosesi görkezmek üçin</li> -->
+            <li><strong>Okuw maksatly!</strong> Ransomware görkezmek üçin</li>
+        </ol>
+    </div>
+    
+    <div style="background: #fff3cd; border: 2px solid #ffeaa7; border-radius: 15px; padding: 25px; max-width: 600px; margin: 30px auto;">
+        <h3 style="color: #856404;">📋 Esasy BÖLÜMLERI:</h3>
+        <div style="text-align: left; margin-top: 15px;">
+            <p><strong>1. Bölüm:</strong> Login sahypasy (phishing mysaly)</p>
+            <p><strong>2. Bölüm:</strong> SMS sahypasy (utuş SMS-i)</p>
+            <p><strong>3. Bölüm:</strong> Gmail phishing sahypasy</p>
+            <p><strong>4. Bölüm:</strong> Ransomware talap SMS-i</p>
+            <p><strong>5. Bölüm:</strong> Pul töleg netijesi</p>
+        </div>
+    </div>
+    
+    <a href="{% url 'login_phish' %}" class="btn" style="width: 300px; font-size: 1.3em;">
+        ✅ RANSOMWARE BAŞLAT
+    </a>
+    
+    <p style="margin-top: 30px; color: #666;">
+        <em>Her bir bölümde nähili proses bolýandygyny we nädip saklanmalydygyny görersiňiz</em>
+    </p>
+</div>
+{% endblock %}

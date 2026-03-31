@@ -1,0 +1,126 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block admin_content %}
+<h2 style="color: #1a237e; margin-bottom: 20px;">💸 Töleg Statistikalary</h2>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <div class="stat-card" style="width: 300px; text-align: center;">
+        <div class="stat-label">Jemi Töleg Mukdary</div>
+        <div class="stat-number">{{ total_amount|floatformat:2 }} manat</div>
+        <div style="color: #666; font-size: 0.9em;">{{ payments.count }} sany töleg</div>
+    </div>
+    
+    <div style="color: #666;">
+        ⚠️ <strong>DÜŞÜNDIRIŞ:</strong> Bu diňe demo tölegler. Hakyky pul alyş-çalyş ýok!
+    </div>
+</div>
+
+<div class="table-container">
+    <h3 style="color: #1a237e; margin-bottom: 20px;">📋 Töleg Sanawy</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Okuwçy</th>
+                <th>Gmail</th>
+                <th>Töleg Mukdary</th>
+                <th>Wagty</th>
+                <th>IP Adresi</th>
+                <th>Brauzer</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for payment in payments %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td><strong>{{ payment.username }}</strong></td>
+                <td>
+                    {% if payment.gmail %}
+                        {{ payment.gmail }}
+                    {% else %}
+                        <span style="color: #999;">Ýok</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <span class="badge badge-success" style="font-size: 1.1em;">
+                        💰 {{ payment.payment_amount }} manat
+                    </span>
+                </td>
+                <td>{{ payment.timestamp|date:"Y-m-d H:i" }}</td>
+                <td>{{ payment.ip_address|default:"N/A" }}</td>
+                <td>
+                    <small style="color: #666;">
+                        {{ payment.user_agent|truncatechars:50 }}
+                    </small>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" style="text-align: center; padding: 40px; color: #999;">
+                    🚫 Hali hiç hili töleg ýok
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
+    <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h4 style="color: #1a237e; margin-bottom: 15px;">📈 Töleg Trendi</h4>
+        <div style="height: 200px; background: #f5f5f5; border-radius: 10px; display: flex; align-items: flex-end; padding: 20px;">
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 30px; background: #4caf50; height: 150px; border-radius: 5px 5px 0 0;"></div>
+                <span style="margin-top: 10px; font-size: 0.9em;">Bazar</span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 30px; background: #2196f3; height: 120px; border-radius: 5px 5px 0 0;"></div>
+                <span style="margin-top: 10px; font-size: 0.9em;">Duş</span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 30px; background: #ff9800; height: 180px; border-radius: 5px 5px 0 0;"></div>
+                <span style="margin-top: 10px; font-size: 0.9em;">Siş</span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 30px; background: #9c27b0; height: 90px; border-radius: 5px 5px 0 0;"></div>
+                <span style="margin-top: 10px; font-size: 0.9em;">Çar</span>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                <div style="width: 30px; background: #f44336; height: 200px; border-radius: 5px 5px 0 0;"></div>
+                <span style="margin-top: 10px; font-size: 0.9em;">Pen</span>
+            </div>
+        </div>
+        <p style="margin-top: 15px; color: #666; font-size: 0.9em; text-align: center;">
+            Ortaça gündelik töleg: {{ total_amount|floatformat:2 }} manat
+        </p>
+    </div>
+    
+    <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <h4 style="color: #1a237e; margin-bottom: 15px;">🎯 Ransomware Töleg Modeli</h4>
+        <ul style="margin-top: 15px;">
+            <li><strong>Ortaça talap:</strong> 50 manat</li>
+            <li><strong>Garanş wagty:</strong> 24 sagat</li>
+            <li><strong>Töleg ýüzdesi:</strong> ~30%</li>
+            <li><strong>Kriptowalýuta:</strong> Bitcoin 90%</li>
+            <li><strong>Netije:</strong> 40% açylmaýar</li>
+        </ul>
+        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 10px;">
+            <strong>⚠️ RANSOMWARE GERÇEGI:</strong>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Töleg edenlerdiň 40% faýllaryny açyp bilmeýär. 
+                Bu ransomware-iň iň uly aldawly tarapy.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-primary">
+        ← Dashboard-a gaýt
+    </a>
+    <a href="{% url 'admin_logs' %}" class="btn" style="margin-left: 10px;">
+        📝 Loglara Git
+    </a>
+</div>
+{% endblock %}

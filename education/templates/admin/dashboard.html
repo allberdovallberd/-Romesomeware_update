@@ -1,0 +1,122 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block admin_content %}
+<h2 style="color: #1a237e; margin-bottom: 30px;">📊 Admin Dashboard</h2>
+
+<div class="warning-box">
+    <h3>⚠️ ADMIN SAHYPASY</h3>
+    <p>Bu sahypa diňe admin ulanyjylar üçin. Okuwçylaryň demo wagtyndaky maglumatlary we töleg statistikalary görkezilýär.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Jemi Okuwçy</div>
+        <div class="stat-number">{{ stats.total_demo_users }}</div>
+        <div style="color: #666; font-size: 0.9em;">{{ today_logs }} sany şu gün</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-label">Jemi Töleg</div>
+        <div class="stat-number">{{ stats.total_payments }}</div>
+        <div style="color: #666; font-size: 0.9em;">{{ today_payments }} sany şu gün</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-label">Jemi Mukdar</div>
+        <div class="stat-number">{{ stats.total_amount|floatformat:2 }} manat</div>
+        <div style="color: #666; font-size: 0.9em;">Ortaça: {{ stats.total_amount|floatformat:2 }} manat</div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-label">Töleg Derejesi</div>
+        <div class="stat-number">
+            {% if payment_stats.total_users > 0 %}
+                {{ payment_stats.payment_rate|floatformat:1 }}%
+            {% else %}
+                0%
+            {% endif %}
+        </div>
+        <div style="color: #666; font-size: 0.9em;">Okuwçylaryň töleg ýüzdesi</div>
+    </div>
+</div>
+
+<div class="table-container" style="margin-top: 30px;">
+    <h3 style="color: #1a237e; margin-bottom: 20px;">📋 Soňky Okuwçylar</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Login/Email</th>
+                <th>Gmail</th>
+                <th>IP Adresi</th>
+                <th>Wagty</th>
+                <th>Töleg</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in recent_logs %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td><strong>{{ log.username }}</strong></td>
+                <td>
+                    {% if log.gmail %}
+                        {{ log.gmail }}
+                    {% else %}
+                        <span style="color: #999;">Ýok</span>
+                    {% endif %}
+                </td>
+                <td>{{ log.ip_address|default:"N/A" }}</td>
+                <td>{{ log.timestamp|date:"Y-m-d H:i" }}</td>
+                <td>
+                    {% if log.payment_made %}
+                        <span class="badge badge-success">✅ 50 manat</span>
+                    {% else %}
+                        <span class="badge badge-danger">❌ Tölemedi</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 30px; color: #999;">
+                    🚫 Hali hiç hili maglumat ýok
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{% url 'admin_logs' %}" class="btn btn-primary">
+        📝 Ähli Loglary Gör
+    </a>
+    <a href="{% url 'admin_payments' %}" class="btn btn-warning" style="margin-left: 10px;">
+        💸 Tölegleri Gör
+    </a>
+</div>
+
+<div style="background: #e8f5e9; padding: 20px; border-radius: 10px; margin-top: 30px;">
+    <h3>📈 Ransomware DEMO GERÇEKLERI:</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 15px;">
+        <div>
+            <h4>🎯 Okuwçy Davranyşy:</h4>
+            <p>• {{ payment_stats.payment_rate|floatformat:1 }}% okuwçy töleg edýär</p>
+            <p>• Ortaça garanş wagty: 24 sagat</p>
+            <p>• Köp okuwçy Gmail maglumatlaryny berýär</p>
+        </div>
+        <div>
+            <h4>💰 Töleg Modeli:</h4>
+            <p>• Ortaça töleg: 50 manat</p>
+            <p>• Jemi girdeji: {{ stats.total_amount|floatformat:2 }} manat</p>
+            <p>• Töleg edenler: {{ stats.total_payments }} okuwçy</p>
+        </div>
+        <div>
+            <h4>🔐 Howpsuzlyk Çykyşlary:</h4>
+            <p>• Okuwçylar SMS-lere çalt düşünýär</p>
+            <p>• Parollary ýazmakdan gorkýarlar</p>
+            <p>• Backup barada bilýärler</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

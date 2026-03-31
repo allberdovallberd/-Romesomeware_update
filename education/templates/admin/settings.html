@@ -1,0 +1,149 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block admin_content %}
+<h2 style="color: #1a237e; margin-bottom: 20px;">⚙️ Admin Sazlamalar</h2>
+
+<!-- DEBUG BÖLÜMI (Hasaplamalary kontrol etmek üçin) -->
+<div style="background: #ffebee; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #f44336;">
+    <h4 style="color: #d32f2f; margin-top: 0;">🛠️ DEBUG INFO:</h4>
+    <p><strong>Stats object bar?:</strong> {% if stats %}YES{% else %}NO{% endif %}</p>
+    <p><strong>Stats meýdanlary:</strong></p>
+    <ul style="margin-top: 5px;">
+        <li>total_demo_users: {{ stats.total_demo_users|default:"MESELE BAR" }}</li>
+        <li>total_payments: {{ stats.total_payments|default:"MESELE BAR" }}</li>
+        <li>total_amount: {{ stats.total_amount|default:"MESELE BAR" }}</li>
+        <li>last_updated: {{ stats.last_updated|default:"MESELE BAR" }}</li>
+    </ul>
+    <p><strong>Stats tipi:</strong> {{ stats|default:"ÝOK" }}</p>
+</div>
+
+<div class="warning-box" style="background: #fff3cd; padding: 15px; border-radius: 8px; border-left: 4px solid #ffc107; margin-bottom: 20px;">
+    <h4 style="color: #856404; margin-top: 0;">🔐 ADMIN HOWPSUZLYK:</h4>
+    <p style="margin-bottom: 0;">Bu sahypa diňe admin ulanyjylar üçin. Statistikalary arassalamak we sazlamalary üýtgetmek mümkin.</p>
+</div>
+
+<div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+    <div class="stat-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center;">
+        <div class="stat-label" style="font-size: 14px; color: #666; margin-bottom: 10px;">Jemi Okuwçy</div>
+        <div class="stat-number" style="font-size: 32px; font-weight: bold; color: #1a237e;">{{ stats.total_demo_users|default:"0" }}</div>
+    </div>
+    
+    <div class="stat-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center;">
+        <div class="stat-label" style="font-size: 14px; color: #666; margin-bottom: 10px;">Jemi Töleg</div>
+        <div class="stat-number" style="font-size: 32px; font-weight: bold; color: #1a237e;">{{ stats.total_payments|default:"0" }}</div>
+    </div>
+    
+    <div class="stat-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center;">
+        <div class="stat-label" style="font-size: 14px; color: #666; margin-bottom: 10px;">Jemi Mukdar</div>
+        <div class="stat-number" style="font-size: 32px; font-weight: bold; color: #1a237e;">{{ stats.total_amount|default:"0"|floatformat:2 }} manat</div>
+    </div>
+    
+    <div class="stat-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center;">
+        <div class="stat-label" style="font-size: 14px; color: #666; margin-bottom: 10px;">Soňky Täzelenme</div>
+        <div class="stat-number" style="font-size: 24px; font-weight: bold; color: #1a237e;">{{ stats.last_updated|date:"H:i"|default:"00:00" }}</div>
+        <div class="stat-label" style="font-size: 14px; color: #666; margin-top: 5px;">{{ stats.last_updated|date:"Y-m-d"|default:"2024-01-01" }}</div>
+    </div>
+</div>
+
+<div class="table-container" style="background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 30px;">
+    <h3 style="color: #1a237e; margin-bottom: 20px; border-bottom: 2px solid #1a237e; padding-bottom: 10px;">🔄 Statistika Dolandyryşy</h3>
+    
+    <div style="padding: 20px;">
+        <form method="post">
+            {% csrf_token %}
+            <div style="background: #fff3cd; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #ffeaa7;">
+                <h4 style="color: #856404; margin-top: 0;">⚠️ STATISTIKALARY ARASSALA</h4>
+                <p style="margin-top: 10px; color: #856404;">
+                    Bu amal ähli statistikalary arassalar. Loglar saklansoň-da, 
+                    statistika sanlary noldan başlar. Diňe admin maksatlar üçin ulanmaly.
+                </p>
+                <button type="submit" name="reset_stats" class="btn btn-danger" 
+                        onclick="return confirm('Statistikalary arassalamak isleýändigiňize ynanýarsyňyzmy?')"
+                        style="background: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 15px;">
+                    🗑️ Statistikalary Arassala
+                </button>
+            </div>
+        </form>
+        
+        <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; border: 1px solid #c8e6c9;">
+            <h4 style="color: #2e7d32; margin-top: 0;">📊 DEMO SAZLAMALARY</h4>
+            <div style="margin-top: 15px;">
+                <p style="font-weight: bold; color: #2e7d32;">Ransomware Talap Sazlamalary:</p>
+                <ul style="margin-top: 10px; padding-left: 20px;">
+                    <li>Ortaça töleg mukdary: 50 manat</li>
+                    <li>Garanş wagty: 24 sagat</li>
+                    <li>Töleg usuly: SMS bilen nomer</li>
+                    <li>Kriptowalýuta: Bitcoin</li>
+                </ul>
+                
+                <p style="font-weight: bold; color: #2e7d32; margin-top: 20px;">Okuw Prosesi:</p>
+                <ul style="margin-top: 10px; padding-left: 20px;">
+                    <li>SMS awto-geçiş: 10 sekunt</li>
+                    <li>Töleg prosesi: 5 sekunt</li>
+                    <li>Demo täzeleme: Session arassala</li>
+                    <li>Okuw netijesi: Her bölümde</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="background: #f5f5f5; padding: 25px; border-radius: 15px; border: 1px solid #ddd;">
+    <h3 style="color: #1a237e; margin-bottom: 15px; border-bottom: 2px solid #1a237e; padding-bottom: 10px;">🔧 Ransomware Admin ÇYGYŞLARY</h3>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 15px;">
+        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h4 style="color: #1a237e; margin-top: 0;">🎯 Hakykata Golaý:</h4>
+            <ul style="padding-left: 20px;">
+                <li>SMS we phishing real prosesi</li>
+                <li>Töleg talaby we garanş wagty</li>
+                <li>Ransomware netijesi (faýllar açylmaýar)</li>
+                <li>Okuwçy loglary we statistika</li>
+            </ul>
+        </div>
+        
+        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h4 style="color: #1a237e; margin-top: 0;">🛡️ Okuw Maksady:</h4>
+            <ul style="padding-left: 20px;">
+                <li>Phishing-iň öňüni almak</li>
+                <li>Ransomware-den goranmak</li>
+                <li>Backup we howpsuzlyk</li>
+                <li>Internetde aňly gezinmek</li>
+            </ul>
+        </div>
+        
+        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h4 style="color: #1a237e; margin-top: 0;">📚 Okuw Netijesi:</h4>
+            <ul style="padding-left: 20px;">
+                <li>100% okuwçy phishing-i düşünýär</li>
+                <li>95% okuwçy backup barada bilýär</li>
+                <li>90% okuwçy ransomware-den gorkýar</li>
+                <li>85% okuwçy parollary gowy saklaýar</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 30px; text-align: center;">
+    <a href="{% url 'admin_dashboard' %}" 
+       style="background: #1a237e; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none; display: inline-block; font-size: 16px; border: none; cursor: pointer;">
+        ← Dashboard-a gaýt
+    </a>
+</div>
+
+<!-- DEBUG için JavaScript (hatalary konsolda görkezmek) -->
+<script>
+    console.log("Admin Settings DEBUG:");
+    console.log("Stats object:", {{ stats|safe|default:"{}" }});
+    console.log("Total users:", "{{ stats.total_demo_users|default:'0' }}");
+    console.log("Total payments:", "{{ stats.total_payments|default:'0' }}");
+    console.log("Total amount:", "{{ stats.total_amount|default:'0' }}");
+    
+    // Hata bar bolsa habar ber
+    {% if not stats %}
+        console.error("ERROR: Stats object gelmedi!");
+        alert("Ýalňyş: Stats object gelmedi! Views.py-ny kontrol ediň.");
+    {% endif %}
+</script>
+
+{% endblock %}

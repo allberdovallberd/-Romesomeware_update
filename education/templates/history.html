@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 40px 20px;">
+    <h1 style="color: #1a237e;">Ransomware Taryhy</h1>
+    
+    <div style="max-width: 1000px; margin: 0 auto;">
+        <div class="lesson-box">
+            <h2>📅 1989-2025: Ransomware-iň Ösüşi</h2>
+            <p>Ransomware 35 ýyldan gowrak wagtda ýönekeý Trojan-dan Milli Howpsuzlyk Problemasyna öwrüldi.</p>
+        </div>
+        
+        <div style="position: relative; margin: 50px 0;">
+            <!-- Timeline çyzygy -->
+            <div style="position: absolute; left: 50px; top: 0; bottom: 0; width: 4px; background: linear-gradient(to bottom, #4caf50, #2196f3); border-radius: 2px;"></div>
+            
+            {% for item in timeline %}
+            <div style="position: relative; margin: 60px 0; margin-left: 100px; text-align: left;">
+                <div style="position: absolute; left: -70px; top: 0; width: 40px; height: 40px; background: #2196f3; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; box-shadow: 0 3px 6px rgba(0,0,0,0.2);">
+                    {{ item.year }}
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-left: 5px solid #2196f3;">
+                    <h3 style="color: #1a237e; margin-bottom: 10px;">{{ item.event }}</h3>
+                    <p style="color: #666;">{{ item.details }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 50px 0;">
+            <div style="background: #e8f5e9; padding: 25px; border-radius: 15px;">
+                <h3>🎯 1989-2005: Başlangyç</h3>
+                <p>Ýönekeý şifrleme, gysylma arkaly ýaýramak, az mukdarda pul</p>
+                <ul style="margin-top: 15px;">
+                    <li>AIDS Trojan (1989) — $189</li>
+                    <li>Archiveus (2005) — RSA şifrleme</li>
+                    <li>GPCoder (2005) — 1024-bit RSA</li>
+                </ul>
+            </div>
+            
+            <div style="background: #fff3cd; padding: 25px; border-radius: 15px;">
+                <h3>💥 2013-2017: Ulalmak</h3>
+                <p>Bitcoin, kriptowalýuta, uly şirketlere hüjüm</p>
+                <ul style="margin-top: 15px;">
+                    <li>CryptoLocker (2013) — $300M+</li>
+                    <li>WannaCry (2017) — 150+ ýurt</li>
+                    <li>NotPetya (2017) — $10B+ zyýan</li>
+                </ul>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 25px; border-radius: 15px;">
+                <h3>🏢 2020-2025: Professional</h3>
+                <p>RaaS, AI, phishing, korporatiw hüjümler</p>
+                <ul style="margin-top: 15px;">
+                    <li>COVID-19 pandemiýasy (2020)</li>
+                    <li>RaaS platformalary (2021-2023)</li>
+                    <li>AI phishing (2024-2025)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="lesson-box" style="background: #fce4ec;">
+            <h3>📈 2025 Trendleri:</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="text-align: center;">
+                    <h4>🤖 AI Phishing</h4>
+                    <p>ChatGPT bilen çylşyrymly phishing email</p>
+                </div>
+                <div style="text-align: center;">
+                    <h4>☁️ Cloud Hüjüm</h4>
+                    <p>AWS, Azure, Google Cloud hüjümleri</p>
+                </div>
+                <div style="text-align: center;">
+                    <h4>📱 Mobile Ransomware</h4>
+                    <p>Android we iOS üçin ransomware</p>
+                </div>
+                <div style="text-align: center;">
+                    <h4>🏥 Saglyk Sektory</h4>
+                    <p>Koronawirus döwründe köpeldi</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin: 50px 0;">
+            <a href="{% url 'how_it_works' %}" class="btn" style="width: 300px; font-size: 1.2em;">
+                🔧 Nähili Işleýär?
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

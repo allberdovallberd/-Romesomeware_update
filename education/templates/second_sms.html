@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 30px 20px;">
+    <h1>💀 RANSOMWARE TALABY</h1>
+    
+    <div class="step-indicator">
+        <div class="step">1</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">2</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">3</div>
+        <div style="align-self: center;">→</div>
+        <div class="step active">4</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">5</div>
+    </div>
+    
+    <div class="lesson-box" style="max-width: 600px; margin: 30px auto; background: #ffebee; border-left-color: #d32f2f;">
+        <h3 style="color: #d32f2f;">🚨 ŞU WAKA RANSOMWARE!</h3>
+        <p>Parollaryňyzy alandan soň, indi ransomware talap edýär!</p>
+        <p>Faýllaryňyz şifrlenip, açmak üçin pul talap edilýär!</p>
+    </div>
+    
+    <div class="sms-box" style="border-color: #d32f2f; background: #ffebee;">
+        <!-- <h3>HÜJÜM GEÇIRIJI: +99365123456</h3> -->
+        <div class="sms-content" style="background: #ffcdd2;">
+            <p style="font-size: 1.2em; font-weight: bold; color: #d32f2f;">
+                ⚠️ Siziň ähli maglumatlaryňyz alyndy!<br>
+                Kredit kart, foto, faýl, parol — ählisi!<br><br>
+                Maglumatlaryň ýaýramagyny islemeýän bolsaňyz şu nomere pul iberiň:<br>
+                <span style="color: #1a237e;">+99365123456</span><br><br>
+                🎯 Mukdar: Ü manat<br>
+                ⏳ Wagty: 24 sagat<br><br>
+                Üns beriň! Bellenen möhlete çenli pul geçirilmese, maglumatlar internetde ýaýradylar!
+            </p>
+            <p style="margin-top: 15px; color: #666;">
+                <small>Wagty: {% now "H:i" %}</small>
+            </p>
+        </div>
+    </div>
+    
+    <div class="timer">
+        ⏳ TÖLEG ÜÇIN GALAN WAGTY: <span id="countdown">24:00:00</span>
+    </div>
+    
+    <div style="display: flex; justify-content: center; gap: 20px; margin: 30px 0; flex-wrap: wrap;">
+        <form method="post" action="{% url 'ransom_demand' %}" style="flex: 1; min-width: 250px;">
+            {% csrf_token %}
+            <input type="hidden" name="pay_ransom" value="true">
+            <button type="submit" class="btn btn-danger">
+                💸 Töleg etmek
+            </button>
+        </form>
+        
+        <a href="{% url 'lesson_learned' %}" class="btn" style="flex: 1; min-width: 250px;">
+            🛡️ Goranyşy Öwren
+        </a>
+    </div>
+    
+    <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; max-width: 600px; margin: 30px auto;">
+        <h4>📚 HAKYKATDA NÄME ETMELI?</h4>
+        <p>• SMS-i ýazmaň we nomeri blok ediň</p>
+        <p>• IT ugrundaky hünärmenlere habar beriň</p>
+        <p>• Hiç hili pul töleg geçirmäň!</p>
+        <p>• Internet baglanyşygy kesiň</p>
+    </div>
+</div>
+
+<script>
+// Garaşyş wagty efekti
+function updateTimer() {
+    const timer = document.getElementById('countdown');
+    let time = timer.textContent.split(':');
+    let hours = parseInt(time[0]);
+    let minutes = parseInt(time[1]);
+    let seconds = parseInt(time[2]);
+    
+    if (seconds > 0) {
+        seconds--;
+    } else {
+        seconds = 59;
+        if (minutes > 0) {
+            minutes--;
+        } else {
+            minutes = 59;
+            if (hours > 0) {
+                hours--;
+            }
+        }
+    }
+    
+    timer.textContent = 
+        hours.toString().padStart(2, '0') + ':' +
+        minutes.toString().padStart(2, '0') + ':' +
+        seconds.toString().padStart(2, '0');
+}
+
+setInterval(updateTimer, 1000);
+</script>
+{% endblock %}

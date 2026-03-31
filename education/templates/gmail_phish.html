@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 30px 20px;">
+    <h1>📧 Gmail Phishing Sahypasy</h1>
+    
+    <div class="step-indicator">
+        <div class="step">1</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">2</div>
+        <div style="align-self: center;">→</div>
+        <div class="step active">3</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">4</div>
+        <div style="align-self: center;">→</div>
+        <div class="step">5</div>
+    </div>
+    
+    <div class="lesson-box" style="max-width: 600px; margin: 30px auto;">
+        <h3>🎣 IKILENJI ALDAW:</h3>
+        <p>Ilki SMS bilen ugratýalar, soňra "utuş" saýtyna girip, Gmail maglumatlaryňyzy sorýarlar.</p>
+        <p style="color: #d32f2f; font-weight: bold;">⚠️ DÜŞÜNDIRIŞ: Tejribe üçin gmail maglumatlaryňyzy ýazyň! Mysal üçin "demo@gmail.com" ýaly görnüşde ýazyň!</p>
+    </div>
+    
+    <div class="form-container">
+        <h2 style="color: #1a237e; margin-bottom: 20px;">Gmail-iňizi Tassyklaň</h2>
+        <p style="color: #666; margin-bottom: 30px;">Utuş tölegini kabul etmek üçin gmail maglumatlaryňyzy tassyklaň</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <input type="email" name="gmail" placeholder="Gmail adresiňiz" required>
+            <input type="password" name="gmail_pass" placeholder="Gmail parolyňyz" required>
+            
+            <button type="submit" class="btn">Tassykla we Utuşy Al</button>
+        </form>
+        
+        <p style="margin-top: 20px; color: #666; font-size: 0.9em;">
+            <em>Bu ikilenji phishing aldawy.</em>
+        </p>
+    </div>
+    
+    <div style="background: #fff3cd; padding: 20px; border-radius: 10px; max-width: 600px; margin: 30px auto; text-align: left;">
+        <h4>🔍 ÜNS BERIŇ</h4>
+        <p>• "Utuş" diýen ýazgylara internetde girmeli däl</p>
+        <p>• SMS bilen gelen saýtlara girmeli däl ýa-da örän ünsli bolmaly</p>
+        <p>• Gmail maglumatlaryňyzy hiç ýere bermeli däl</p>
+        <p>• Google hiç wagt SMS arkaly giriş soramaýar</p>
+    </div>
+</div>
+{% endblock %}

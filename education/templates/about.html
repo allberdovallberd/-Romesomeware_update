@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 40px 20px;">
+    <h1 style="color: #1a237e;">Ransomware Näme?</h1>
+    
+    <div style="max-width: 800px; margin: 0 auto; text-align: left;">
+        <div class="lesson-box">
+            <h2>🔒 Ransomware näme?</h2>
+            <p>Ransomware — kompýuteriň faýllaryny şifrleýän we açmak üçin pul talap edýän zyýanly programma.</p>
+            <p><strong>"Ransom"</strong> sözi iňlisçe "öwezine" diýmekdir. Şeýlelik bilen, ransomware "fidýe programma" diýmekdir.</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 40px 0;">
+            <div style="background: #e8f5e9; padding: 25px; border-radius: 15px;">
+                <h3>🎯 Maksady:</h3>
+                <ul style="margin-top: 15px;">
+                    <li>Faýllary şifrlemek</li>
+                    <li>Pul talap etmek</li>
+                    <li>Maglumatlary ýaýratmak bilen gorkuzmak</li>
+                    <li>Uly ulgamlara we birnäçe ulanyjylara zyýan ýetirmek</li>
+                </ul>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 25px; border-radius: 15px;">
+                <h3>💸 Töleg Usullary:</h3>
+                <ul style="margin-top: 15px;">
+                    <li>Bitcoin (iň köp)</li>
+                    <li>Ethereum</li>
+                    <li>Monero (trace bolmaýar)</li>
+                    <li>Bank geçirişi </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="lesson-box" style="background: #fff3cd;">
+            <h3>📊 2024 STATISTIKA:</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="text-align: center;">
+                    <h4 style="color: #d32f2f;">81%</h4>
+                    <p>Kärhanalar ransomware hüjüm görýär</p>
+                </div>
+                <div style="text-align: center;">
+                    <h4 style="color: #d32f2f;">$4.5M</h4>
+                    <p>Ortaça töleg talaby</p>
+                </div>
+                <div style="text-align: center;">
+                    <h4 style="color: #d32f2f;">60%</h4>
+                    <p>Pul töleýänler faýllaryny alyp bilmeýär</p>
+                </div>
+                <div style="text-align: center;">
+                    <h4 style="color: #d32f2f;">24 sagat</h4>
+                    <p>Ortaça garaşylýan wagty</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #fce4ec; padding: 30px; border-radius: 15px; margin: 30px 0;">
+            <h3>🎭 Ransomware Görnüşleri:</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+                <div style="flex: 1; min-width: 250px; background: white; padding: 15px; border-radius: 10px;">
+                    <h4>Crypto-ransomware</h4>
+                    <p>Faýllary şifrleýär we açmak üçin pul sorýar (mysal: WannaCry, LockBit)</p>
+                </div>
+                <div style="flex: 1; min-width: 250px; background: white; padding: 15px; border-radius: 10px;">
+                    <h4>Locker-ransomware</h4>
+                    <p>Kompýuteri ýa-da ekrany gysyp, ulanyja girip bolmaýar (mysal: Police-themed)</p>
+                </div>
+                <div style="flex: 1; min-width: 250px; background: white; padding: 15px; border-radius: 10px;">
+                    <h4>Scareware</h4>
+                    <p>Ýalan howply programma diýip görkezip, pul talap edýär (mysal: Fake antivirus)</p>
+                </div>
+                <div style="flex: 1; min-width: 250px; background: white; padding: 15px; border-radius: 10px;">
+                    <h4>Doxware</h4>
+                    <p>Maglumatlaryňyzy ýaýratmak bilen gorkuzýar (mysal: Şahsy foto we wideo)</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #e8f5e9; padding: 25px; border-radius: 15px; margin: 30px 0;">
+            <h3>🔄 RaaS (Ransomware-as-a-Service)</h3>
+            <p><strong>RaaS</strong> — Ransomware Hyzmaty. Programmany kodlamasyny bilmeýän adamlara ransomware satýar ýa-da girewine berýär.</p>
+            <p style="margin-top: 15px;"><strong>Mysal RaaS platformalary:</strong> LockBit, BlackCat, REvil, DarkSide</p>
+            <p><strong>Model:</strong> Zyýan edijiler 70-80% alýar, platforma 20-30% alýar</p>
+        </div>
+        
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="{% url 'history' %}" class="btn" style="width: 300px; font-size: 1.2em; margin-right: 20px;">
+                📜 Döreýiş taryhy
+            </a>
+            <a href="{% url 'demo_start' %}" class="btn" style="width: 300px; font-size: 1.2em; background: #ff4081;">
+                Ransomware başlat
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
